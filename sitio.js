@@ -23,6 +23,33 @@ pausas.forEach((b) => b.addEventListener('click', () => {
   pausas.forEach((x) => { x.textContent = p ? 'Reanudar movimiento' : 'Pausar movimiento'; });
 }));
 
+// En el teléfono las cargas se deslizan y la lancha levanta la que se está viendo
+const pista = $('.cuatro');
+if (pista) {
+  const movil = matchMedia('(max-width: 599px)');
+  const carga = $('.carga');
+  const cual = () => {
+    const max = pista.scrollWidth - pista.clientWidth;
+    if (movil.matches && max > 0) carga.dataset.ver = Math.round(pista.scrollLeft / max * 3) + 1; else delete carga.dataset.ver;
+  };
+  const modo = () => {
+    if (movil.matches) { pista.tabIndex = 0; pista.setAttribute('role', 'group'); pista.setAttribute('aria-label', 'Lo que viaja en la lancha, desliza para ver más'); }
+    else for (const a of ['tabindex', 'role', 'aria-label']) pista.removeAttribute(a);
+    cual();
+  };
+  pista.addEventListener('scroll', cual, { passive: true });
+  movil.addEventListener('change', modo);
+  modo();
+  for (const a of document.querySelectorAll('.lancha a')) a.addEventListener('click', (e) => {
+    if (!movil.matches) return;
+    e.preventDefault();
+    const art = $(a.getAttribute('href'));
+    art.tabIndex = -1;
+    art.focus({ preventScroll: true });
+    art.scrollIntoView({ block: 'nearest', inline: 'start', behavior: quieto.matches ? 'auto' : 'smooth' });
+  });
+}
+
 // La lista de comunidades y el mapa se resaltan juntos
 for (const li of document.querySelectorAll('.coms li')) {
   const par = [li, $(`.pto[data-com="${li.dataset.com}"]`)];

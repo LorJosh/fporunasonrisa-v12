@@ -16,6 +16,9 @@ const foto = (k, alt, sizes, extra = 'loading="lazy"') => {
 const NAV = [['index.html#carga', 'Qué hacemos'], ['index.html#ruta', 'Dónde'], ['index.html#viviendas', 'Viviendas'], ['participar.html', 'Voluntarios y empresas'], ['transparencia.html', 'Transparencia']];
 const enlaces = (pag) => NAV.map(([h, t]) => `<li><a href="${h}"${h === pag ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
 
+// Las tres cabezas del logo a bordo: BARCA navega en el mapa y barca adorna los encabezados
+const BARCA = '<path d="M-30-10Q0 6 30-10Q22 16 0 16T-30-10Z"/><circle cx="-10" cy="-16" r="6" class="a"/><circle cx="0" cy="-12" r="6" class="b"/><circle cx="10" cy="-16" r="6" class="r"/>';
+const barca = `<svg class="barca" viewBox="-50 -20 100 38" aria-hidden="true"><circle cx="-17" cy="-9" r="7.5" fill="#fff"/><circle cx="0" cy="-6" r="7.5" class="b"/><circle cx="17" cy="-9" r="7.5" class="r"/><path d="M-48-10Q0 10 48-10Q34 18 0 18T-48-10Z" fill="#1c2050"/><path d="M-48-10Q0 10 48-10Q0 15-48-10Z" fill="#fff"/></svg>`;
 const layout = ({ pag, title, desc, main, base = '' }) => `<!DOCTYPE html>
 <html lang="es-CO">
 <head>
@@ -56,7 +59,7 @@ ${main}
 <div class="caja pie-g">
 <div><p class="pie-n">Fundación Por Una Sonrisa</p><p>Bahía Málaga, Buenaventura<br>Valle del Cauca, Colombia</p></div>
 <ul>${enlaces('')}</ul>
-<ul><li><a href="aportar.html">Aportar</a></li><li><a href="https://wa.me/${TEL}">WhatsApp +57 317 367 9192</a></li><li><a href="transparencia.html#datos">Tus datos</a></li></ul>
+<ul><li><a href="aportar.html">Aportar</a></li><li><a href="https://wa.me/${TEL}">WhatsApp +57&nbsp;317&nbsp;367&nbsp;9192</a></li><li><a href="transparencia.html#datos">Tus datos</a></li></ul>
 </div>
 <p class="caja nota">Propuesta de diseño en revisión. La Fundación debe confirmar cifras, textos y permisos de imagen antes de la publicación definitiva.</p>
 </footer>
@@ -95,7 +98,7 @@ const mapaSvg = `<svg class="mapa" viewBox="110 10 870 750" role="img" aria-labe
 <path class="ruta" d="M425 252Q450 250 468 268M425 250Q440 200 480 186M425 250Q425 190 432 130T440 104"/>
 <g class="pto puerto"><circle cx="${bx}" cy="${by}" r="10"/><text x="${bx + 72}" y="${by - 30}" text-anchor="end">Buenaventura</text></g>
 ${COM.map(([n, , dx, dy, a]) => { const [x, y] = mapa.p[n]; return `<g class="pto" data-com="${slug(n)}"><circle cx="${x}" cy="${y}" r="11"/><text x="${x + dx}" y="${y + dy}" text-anchor="${a}">${n}</text></g>`; }).join('\n')}
-<g class="viajera" aria-hidden="true"><path d="M-30-10Q0 6 30-10Q22 16 0 16T-30-10Z"/><circle cx="-10" cy="-16" r="6" class="a"/><circle cx="0" cy="-12" r="6" class="b"/><circle cx="10" cy="-16" r="6" class="r"/></g>
+<g class="viajera" aria-hidden="true">${BARCA}</g>
 <text class="mar" x="135" y="640">Océano</text><text class="mar" x="135" y="672">Pacífico</text>
 </svg>`;
 
@@ -201,7 +204,7 @@ ${faq([
 </div></section>`;
 
 /* ---------- Aportar ---------- */
-const aportar = `<section class="banda pag"><div class="caja"><h1>Conviértete en superhéroe</h1><p class="intro">Así llama la Fundación a quienes apadrinan. Elige tu aporte y coordina los detalles por WhatsApp.</p></div></section>
+const aportar = `<section class="banda pag"><div class="caja">${barca}<h1>Conviértete en superhéroe</h1><p class="intro">Así llama la Fundación a quienes apadrinan. Elige tu aporte y coordina los detalles por WhatsApp.</p></div></section>
 <section class="caja form-g">
 <form data-wa="aporte" novalidate>
 <fieldset><legend>¿Qué quieres apoyar?</legend><div class="opciones">
@@ -219,7 +222,7 @@ ${vista('Hola. Quiero hacer un aporte mensual de $ 100.000 para Apadrinamiento.'
 <section class="foto-ancha">${foto('comedor', 'Niños y niñas almuerzan alrededor de la mesa amarilla del comedor escolar', '(min-width:900px) 50vw, 100vw')}<div><h2>Lo que pasa después</h2><ol class="pasos"><li>Envías el mensaje y la Fundación te responde por WhatsApp.</li><li>Te comparten los datos para hacer el aporte.</li><li>Haces el aporte y envías el comprobante por el mismo chat.</li></ol><p>Antes de transferir, confirma que la cuenta esté a nombre de la Fundación. Puedes pedir la <a href="transparencia.html#documentos">certificación bancaria</a>.</p></div></section>`;
 
 /* ---------- Participar ---------- */
-const participar = `<section class="banda pag"><div class="caja"><h1>Súbete a la lancha</h1><p class="intro">Puedes ayudar con tu profesión o con tu empresa.</p><p class="acciones"><a class="btn" href="#medicos">Trabajo en salud</a><a class="btn claro" href="#empresas">Tengo una empresa</a></p></div></section>
+const participar = `<section class="banda pag"><div class="caja">${barca}<h1>Súbete a la lancha</h1><p class="intro">Puedes ayudar con tu profesión o con tu empresa.</p><p class="acciones"><a class="btn" href="#medicos">Trabajo en salud</a><a class="btn claro" href="#empresas">Tengo una empresa</a></p></div></section>
 <div class="franja">${foto('espera', 'Mujeres y niños esperan sentados bajo el cartel Aquí consulta médica', '100vw', '')}</div>
 <section class="foto-ancha" id="medicos">${foto('doctora', 'Una doctora ausculta a un joven en una sala de paredes rosadas', '(min-width:900px) 50vw, 100vw')}<div><h2>Misión Médica</h2><p>La población de Bahía Málaga necesita control médico constante. Una o dos veces al año vamos con una brigada de varias especialidades, y el resto del tiempo hay especialistas que atienden de forma virtual.</p><p>Hemos realizado cinco jornadas de salud con la Secretaría de Salud de Buenaventura, la Armada Nacional y médicos de clínicas de Cali y Bogotá.</p></div></section>
 <section class="caja form-g">
@@ -244,7 +247,7 @@ ${vista('Hola. Nuestra empresa quiere apoyar a la Fundación.')}
 
 /* ---------- Transparencia ---------- */
 const DOCS = [['Certificación bancaria y NIT', 'Para confirmar la cuenta antes de transferir.'], ['Certificado de existencia y representación legal', 'Muestra quién representa a la Fundación.'], ['RUT actualizado', 'Muestra su régimen tributario ante la DIAN.'], ['Estados financieros e informe de gestión', 'Muestra en qué se usaron los recursos.']];
-const transparencia = `<section class="banda pag"><div class="caja"><h1>Cuentas claras, también sobre lo que falta</h1><p class="intro">A dónde va tu aporte, qué documentos puedes pedir y qué información todavía no está publicada.</p>
+const transparencia = `<section class="banda pag"><div class="caja">${barca}<h1>Cuentas claras, también sobre lo que falta</h1><p class="intro">A dónde va tu aporte, qué documentos puedes pedir y qué información todavía no está publicada.</p>
 <nav class="indice" aria-label="En esta página"><a href="#fondo">Fondo común</a><a href="#documentos">Documentos</a><a href="#certificado">Certificado</a><a href="#equipo">Cómo trabajamos</a><a href="#datos">Tus datos</a></nav></div></section>
 <section class="foto-ancha" id="fondo">${foto('companeras', 'Tres niñas almuerzan juntas en la mesa amarilla del comedor', '(min-width:900px) 50vw, 100vw')}<div><h2>Un fondo, cinco destinos</h2><p>El 100&nbsp;% de los recursos se destina a las necesidades de los niños.</p><dl class="destinos"><dt>Alimentación</dt><dd>Desayuno y almuerzo de lunes a viernes, todo el año.</dd><dt>Educación</dt><dd>Útiles, material didáctico, uniformes y becas.</dd><dt>Salud</dt><dd>Brigadas, medicamentos, botiquín y consulta virtual.</dd><dt>Espacios</dt><dd>Mejoras del salón de clases y del comedor escolar.</dd><dt>Escuela Dominical</dt><dd>Refrigerio, materiales y transporte de los profesores.</dd></dl>
 <p class="aviso"><b>Sin publicar todavía:</b> cuánto recibe cada destino. Esa cifra debe salir del cierre contable de la Fundación.</p></div></section>
@@ -267,6 +270,6 @@ const PAGS = [
   { pag: 'transparencia.html', title: 'Transparencia | Fundación Por Una Sonrisa', desc: 'Destinos del fondo común, documentos que puedes pedir, certificado de donación y uso de tus datos.', main: transparencia },
 ];
 // GitHub Pages sirve 404.html desde cualquier ruta: por eso lleva <base>
-PAGS.push({ pag: '404.html', base: `<base href="${SITE}">\n`, title: 'Página no encontrada | Fundación Por Una Sonrisa', desc: 'Esta página no existe.', main: `<section class="banda pag"><div class="caja"><h1>Esta lancha no llega a ningún puerto</h1><p class="intro">La página que buscas no existe o cambió de lugar.</p><p class="acciones"><a class="btn" href="index.html">Volver al inicio</a></p></div></section>` });
+PAGS.push({ pag: '404.html', base: `<base href="${SITE}">\n`, title: 'Página no encontrada | Fundación Por Una Sonrisa', desc: 'Esta página no existe.', main: `<section class="banda pag"><div class="caja">${barca}<h1>Esta lancha no llega a ningún puerto</h1><p class="intro">La página que buscas no existe o cambió de lugar.</p><p class="acciones"><a class="btn" href="index.html">Volver al inicio</a></p></div></section>` });
 for (const p of PAGS) writeFileSync(new URL(p.pag, root), layout(p));
 console.log(PAGS.map((p) => p.pag).join(' '));
