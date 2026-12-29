@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aportar | Fundación Por Una Sonrisa</title>
+<meta name="description" content="Elige qué apoyar, cada cuánto y con qué valor, y coordina tu aporte por WhatsApp con la Fundación.">
+<!-- Borrador: quitar esta línea al publicar en fporunasonrisa.org -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Aportar | Fundación Por Una Sonrisa">
+<meta property="og:description" content="Elige qué apoyar, cada cuánto y con qué valor, y coordina tu aporte por WhatsApp con la Fundación.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://lorjosh.github.io/fporunasonrisa-v12/aportar.html">
+<meta property="og:image" content="https://lorjosh.github.io/fporunasonrisa-v12/img/mesa-1200.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Gabarito:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+<a class="marca" href="index.html"><img src="img/logo.png" width="469" height="188" alt="Fundación Por Una Sonrisa, inicio"></a>
+<nav class="nav" aria-label="Principal"><ul><li><a href="index.html#carga">Qué hacemos</a></li><li><a href="index.html#ruta">Dónde</a></li><li><a href="index.html#viviendas">Viviendas</a></li><li><a href="participar.html">Voluntarios y empresas</a></li><li><a href="transparencia.html">Transparencia</a></li></ul></nav>
+<a class="btn" href="aportar.html" aria-current="page">Aportar</a>
+<details class="menu"><summary>Menú</summary><nav aria-label="Menú móvil"><ul><li><a href="index.html#carga">Qué hacemos</a></li><li><a href="index.html#ruta">Dónde</a></li><li><a href="index.html#viviendas">Viviendas</a></li><li><a href="participar.html">Voluntarios y empresas</a></li><li><a href="transparencia.html">Transparencia</a></li></ul></nav></details>
+</header>
+<main id="contenido">
+<section class="banda pag"><div class="caja"><h1>Conviértete en superhéroe</h1><p class="intro">Así llama la Fundación a quienes apadrinan. Elige tu aporte y coordina los detalles por WhatsApp.</p></div></section>
+<section class="caja form-g">
+<form data-wa="aporte" action="https://wa.me/573173679192" novalidate>
+<fieldset><legend>¿Qué quieres apoyar?</legend><div class="opciones">
+<label class="opcion"><input type="radio" name="destino" value="fondo" checked><span><b>Apadrinamiento</b>Fondo común: alimentación, educación, salud y Escuela Dominical.</span></label><label class="opcion"><input type="radio" name="destino" value="vivienda"><span><b>Viviendas Dignas</b>La siguiente casa de ladrillo para una familia.</span></label><label class="opcion"><input type="radio" name="destino" value="salud"><span><b>Misión Médica</b>Brigadas, medicamentos y botiquín.</span></label>
+</div></fieldset>
+<fieldset><legend>¿Cada cuánto?</legend><div class="chips"><label class="chip"><input type="radio" name="frecuencia" value="mensual" checked><span>Cada mes</span></label><label class="chip"><input type="radio" name="frecuencia" value="unica"><span>Una sola vez</span></label></div></fieldset>
+<fieldset><legend>¿Cuánto?</legend><div class="chips"><label class="chip"><input type="radio" name="monto" value="50000"><span>$ 50.000</span></label><label class="chip"><input type="radio" name="monto" value="60000"><span>$ 60.000</span></label><label class="chip"><input type="radio" name="monto" value="80000"><span>$ 80.000</span></label><label class="chip"><input type="radio" name="monto" value="100000" checked><span>$ 100.000</span></label><label class="chip"><input type="radio" name="monto" value="150000"><span>$ 150.000</span></label><label class="chip"><input type="radio" name="monto" value="200000"><span>$ 200.000</span></label><label class="chip"><input type="radio" name="monto" value="otro"><span>Otro valor</span></label></div>
+<div class="campo" id="otro-c" hidden><label for="otro">Escribe el valor en pesos colombianos</label><input id="otro" name="otro" type="text" inputmode="numeric" autocomplete="off" aria-describedby="otro-e"><p class="error" id="otro-e" hidden>Escribe un valor desde $ 10.000.</p></div></fieldset>
+<fieldset><legend>¿Quién aporta?</legend><div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" aria-describedby="nombre-e" autocomplete="name" required><p class="error" id="nombre-e" hidden>Escribe tu nombre para que sepan quién les habla.</p></div>
+<label class="check"><input type="checkbox" name="certificado"><span>Quiero preguntar por el certificado de donación</span></label></fieldset>
+<button class="btn grande" type="submit">Abrir WhatsApp con el mensaje</button>
+</form>
+<div class="vista"><p class="vista-t">Este es el mensaje que verás en tu WhatsApp</p><p class="globo" data-previa>Hola. Quiero hacer un aporte mensual de $ 100.000 para Apadrinamiento.</p><button class="btn claro" type="button" data-copiar>Copiar mensaje</button><p class="chico">Esta página no guarda ni envía tus datos: solo escribe el mensaje. Tú decides si lo mandas al +57 317 367 9192. <a href="transparencia.html#datos">Más sobre tus datos</a>.</p><p class="estado" role="status"></p></div>
+</section>
+<section class="foto-ancha"><img src="img/comedor-1000.webp" srcset="img/comedor-560.webp 560w, img/comedor-1000.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" width="1000" height="563" alt="Niños y niñas almuerzan alrededor de la mesa amarilla del comedor escolar" loading="lazy"><div><h2>Lo que pasa después</h2><ol class="pasos"><li>Envías el mensaje y la Fundación te responde por WhatsApp.</li><li>Te comparten los datos para hacer el aporte.</li><li>Haces el aporte y envías el comprobante por el mismo chat.</li></ol><p>Antes de transferir, confirma que la cuenta esté a nombre de la Fundación. Puedes pedir la <a href="transparencia.html#documentos">certificación bancaria</a>.</p></div></section>
+</main>
+<footer class="pie">
+<div class="caja pie-g">
+<div><p class="pie-n">Fundación Por Una Sonrisa</p><p>Bahía Málaga, Buenaventura<br>Valle del Cauca, Colombia</p></div>
+<ul><li><a href="index.html#carga">Qué hacemos</a></li><li><a href="index.html#ruta">Dónde</a></li><li><a href="index.html#viviendas">Viviendas</a></li><li><a href="participar.html">Voluntarios y empresas</a></li><li><a href="transparencia.html">Transparencia</a></li></ul>
+<ul><li><a href="aportar.html">Aportar</a></li><li><a href="https://wa.me/573173679192">WhatsApp +57 317 367 9192</a></li><li><a href="transparencia.html#datos">Tus datos</a></li></ul>
+</div>
+<p class="caja nota">Propuesta de diseño en revisión. La Fundación debe confirmar cifras, textos y permisos de imagen antes de la publicación definitiva.</p>
+</footer>
+<script src="sitio.js"></script>
+</body>
+</html>
