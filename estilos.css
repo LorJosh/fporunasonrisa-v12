@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:.18em}
 
 /* Cabecera */
 .cab{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:8px var(--lado);background:#fff}
-.marca{margin-right:auto;flex:none}.marca img{width:auto;height:60px}
+.marca{margin-right:auto;flex:none}.cab .btn,.menu{flex:none}.marca img{width:auto;height:60px}
 .nav ul{display:flex;gap:4px}
 .nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;border-radius:8px}
 .nav a:hover{background:var(--amarillo)}.nav [aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px}
@@ -232,7 +232,8 @@ legend{font:800 22px/1.2 var(--tit);padding:0;margin-bottom:14px}
 .form-g form>.btn,.banda-g .btn{justify-self:stretch;width:100%}
 .anos ol li{grid-template-columns:88px 1fr}
 }
-@media(max-width:359px){.chip span{font-size:16px;padding:0}.menu summary::before{display:none}}
+@media(max-width:379px){.chip span{font-size:16px;padding:0}.cab{gap:8px}.cab .btn{padding-inline:16px}}
+@media(max-width:359px){.menu summary::before{display:none}.marca img{height:42px}}
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
 .bote{transform-origin:600px 380px}
