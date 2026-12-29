@@ -84,7 +84,7 @@ a{color:inherit;text-underline-offset:.18em}
 .pto circle{fill:var(--rojo);stroke:#fff;stroke-width:4;transition:r .2s}.pto.on circle{r:18px}
 .pto text{font:800 27px var(--tit);fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
 .puerto circle{fill:var(--tinta)}
-.viajera{offset-path:path("M868 562Q810 610 775 645T640 705Q540 720 430 712T285 630Q250 560 252 480T290 300Q330 235 400 245T452 288");offset-rotate:0deg;offset-distance:42%;scale:1.5}
+.viajera{offset-path:path("M868 562Q810 610 775 645T640 705Q540 720 430 712T285 630Q250 560 252 480T290 300Q330 235 400 245T452 288");offset-rotate:0deg;offset-distance:42%;transform:scale(1.5)}
 .viajera path{fill:var(--noche);stroke:#fff;stroke-width:3}.viajera circle{stroke:#fff;stroke-width:1.5}.a{fill:var(--amarillo)}.b{fill:#4d7fd8}.r{fill:#d8323b}
 .mar{font:400 25px var(--txt);fill:#fff}
 .ruta-m figure{position:absolute;right:3%;top:4%;width:34%}
@@ -205,7 +205,7 @@ legend{font:800 22px/1.2 var(--tit);padding:0;margin-bottom:14px}
 .cab{gap:12px;padding-block:6px}.marca img{height:48px}
 .hero-f{height:min(82vw,46vh)}.hero-f img{object-position:34% 20%}
 .hero-t{padding-block:8px 24px;gap:16px}
-.cuatro{grid-template-columns:minmax(0,1fr);gap:36px}.cuatro img{aspect-ratio:16/9}#equipo-medico img{object-position:50% 0}.viajera{scale:2}.tres{grid-template-columns:minmax(0,1fr);gap:24px}
+.cuatro{grid-template-columns:minmax(0,1fr);gap:36px}.cuatro img{aspect-ratio:16/9}#equipo-medico img{object-position:50% 0}.viajera{transform:scale(2)}.tres{grid-template-columns:minmax(0,1fr);gap:24px}
 .rotulo{font-size:46px}
 .mapa{border-radius:0;width:100vw;margin-inline:calc(-1*var(--lado))}
 .pto text{font-size:40px}.mar{font-size:34px}.pto circle{r:14px}
