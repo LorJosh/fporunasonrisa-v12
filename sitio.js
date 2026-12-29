@@ -8,6 +8,21 @@ const menu = $('.menu');
 document.addEventListener('click', (e) => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
 
+menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+
+// Las animaciones solo corren a la vista y se pueden pausar
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const pausas = document.querySelectorAll('.pausa');
+const ver = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('viva', e.isIntersecting)), { threshold: 0.15 });
+document.querySelectorAll('.barco, .olas, .mapa, .casas').forEach((el) => ver.observe(el));
+const mostrarPausa = () => pausas.forEach((b) => { b.hidden = quieto.matches; });
+mostrarPausa();
+quieto.addEventListener('change', mostrarPausa);
+pausas.forEach((b) => b.addEventListener('click', () => {
+  const p = document.documentElement.classList.toggle('pausado');
+  pausas.forEach((x) => { x.textContent = p ? 'Reanudar movimiento' : 'Pausar movimiento'; });
+}));
+
 // La lista de comunidades y el mapa se resaltan juntos
 for (const li of document.querySelectorAll('.coms li')) {
   const par = [li, $(`.pto[data-com="${li.dataset.com}"]`)];
@@ -74,4 +89,6 @@ for (const form of document.querySelectorAll('form[data-wa]')) {
     catch { getSelection().selectAllChildren(previa); estado.textContent = 'El mensaje quedó seleccionado: cópialo desde ahí.'; }
   });
   pintar();
+  $('[type=submit]', form).disabled = false;
+  addEventListener('pageshow', pintar); // el navegador puede restaurar valores al volver atrás
 }

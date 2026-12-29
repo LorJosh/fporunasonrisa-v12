@@ -2,6 +2,8 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aportar | Fundación Por Una Sonrisa</title>
 <meta name="description" content="Elige qué apoyar, cada cuánto y con qué valor, y coordina tu aporte por WhatsApp con la Fundación.">
@@ -32,7 +34,7 @@
 <main id="contenido">
 <section class="banda pag"><div class="caja"><h1>Conviértete en superhéroe</h1><p class="intro">Así llama la Fundación a quienes apadrinan. Elige tu aporte y coordina los detalles por WhatsApp.</p></div></section>
 <section class="caja form-g">
-<form data-wa="aporte" action="https://wa.me/573173679192" novalidate>
+<form data-wa="aporte" novalidate>
 <fieldset><legend>¿Qué quieres apoyar?</legend><div class="opciones">
 <label class="opcion"><input type="radio" name="destino" value="fondo" checked><span><b>Apadrinamiento</b>Fondo común: alimentación, educación, salud y Escuela Dominical.</span></label><label class="opcion"><input type="radio" name="destino" value="vivienda"><span><b>Viviendas Dignas</b>La siguiente casa de ladrillo para una familia.</span></label><label class="opcion"><input type="radio" name="destino" value="salud"><span><b>Misión Médica</b>Brigadas, medicamentos y botiquín.</span></label>
 </div></fieldset>
@@ -41,7 +43,7 @@
 <div class="campo" id="otro-c" hidden><label for="otro">Escribe el valor en pesos colombianos</label><input id="otro" name="otro" type="text" inputmode="numeric" autocomplete="off" aria-describedby="otro-e"><p class="error" id="otro-e" hidden>Escribe un valor desde $ 10.000.</p></div></fieldset>
 <fieldset><legend>¿Quién aporta?</legend><div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" aria-describedby="nombre-e" autocomplete="name" required><p class="error" id="nombre-e" hidden>Escribe tu nombre para que sepan quién les habla.</p></div>
 <label class="check"><input type="checkbox" name="certificado"><span>Quiero preguntar por el certificado de donación</span></label></fieldset>
-<button class="btn grande" type="submit">Abrir WhatsApp con el mensaje</button>
+<button class="btn grande" type="submit" disabled>Abrir WhatsApp con el mensaje</button><noscript><p>Este formulario necesita JavaScript. También puedes <a href="https://wa.me/573173679192">escribir directamente por WhatsApp</a>.</p></noscript>
 </form>
 <div class="vista"><p class="vista-t">Este es el mensaje que verás en tu WhatsApp</p><p class="globo" data-previa>Hola. Quiero hacer un aporte mensual de $ 100.000 para Apadrinamiento.</p><button class="btn claro" type="button" data-copiar>Copiar mensaje</button><p class="chico">Esta página no guarda ni envía tus datos: solo escribe el mensaje. Tú decides si lo mandas al +57 317 367 9192. <a href="transparencia.html#datos">Más sobre tus datos</a>.</p><p class="estado" role="status"></p></div>
 </section>

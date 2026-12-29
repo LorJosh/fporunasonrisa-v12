@@ -2,6 +2,8 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voluntarios y empresas | Fundación Por Una Sonrisa</title>
 <meta name="description" content="Súmate a la Misión Médica o crea una alianza de tu empresa con la Fundación en Bahía Málaga.">
@@ -31,24 +33,25 @@
 </header>
 <main id="contenido">
 <section class="banda pag"><div class="caja"><h1>Súbete a la lancha</h1><p class="intro">Puedes ayudar con tu profesión o con tu empresa.</p><p class="acciones"><a class="btn" href="#medicos">Trabajo en salud</a><a class="btn claro" href="#empresas">Tengo una empresa</a></p></div></section>
-<section class="foto-ancha" id="medicos"><img src="img/brigada-1000.webp" srcset="img/brigada-560.webp 560w, img/brigada-1000.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" width="1000" height="745" alt="Una voluntaria toma medidas a un niño durante una jornada de salud" loading="lazy"><div><h2>Misión Médica</h2><p>La población de Bahía Málaga necesita control médico constante. Una o dos veces al año vamos con una brigada de varias especialidades, y el resto del tiempo hay especialistas que atienden de forma virtual.</p><p>Hemos realizado cinco jornadas de salud con la Secretaría de Salud de Buenaventura, la Armada Nacional y médicos de clínicas de Cali y Bogotá.</p></div></section>
+<div class="franja"><img src="img/espera-1920.webp" srcset="img/espera-768.webp 768w, img/espera-1200.webp 1200w, img/espera-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Mujeres y niños esperan sentados bajo el cartel Aquí consulta médica" ></div>
+<section class="foto-ancha" id="medicos"><img src="img/doctora-1200.webp" srcset="img/doctora-768.webp 768w, img/doctora-1200.webp 1200w" sizes="(min-width:900px) 50vw, 100vw" width="1200" height="675" alt="Una doctora ausculta a un joven en una sala de paredes rosadas" loading="lazy"><div><h2>Misión Médica</h2><p>La población de Bahía Málaga necesita control médico constante. Una o dos veces al año vamos con una brigada de varias especialidades, y el resto del tiempo hay especialistas que atienden de forma virtual.</p><p>Hemos realizado cinco jornadas de salud con la Secretaría de Salud de Buenaventura, la Armada Nacional y médicos de clínicas de Cali y Bogotá.</p></div></section>
 <section class="caja form-g">
-<form data-wa="salud" action="https://wa.me/573173679192" novalidate aria-labelledby="f-salud"><h3 id="f-salud">Quiero ser parte</h3>
+<form data-wa="salud" novalidate aria-labelledby="f-salud"><h3 id="f-salud">Quiero ser parte</h3>
 <div class="campo"><label for="v-nombre">Tu nombre</label><input id="v-nombre" name="v-nombre" type="text" aria-describedby="v-nombre-e" autocomplete="name" required><p class="error" id="v-nombre-e" hidden>Escribe tu nombre.</p></div>
 <div class="campo"><label for="v-area">Área</label><select id="v-area" name="v-area"><option>Medicina general</option><option>Pediatría</option><option>Odontología</option><option>Enfermería</option><option>Nutrición</option><option>Psicología</option><option>Otra profesión de la salud</option></select></div>
 <fieldset><legend>¿Cómo quieres ayudar?</legend><div class="chips"><label class="chip"><input type="radio" name="modo" value="de forma virtual" checked><span>Virtual</span></label><label class="chip"><input type="radio" name="modo" value="en brigadas presenciales"><span>En brigadas</span></label><label class="chip"><input type="radio" name="modo" value="de forma virtual y en brigadas"><span>Ambas</span></label></div></fieldset>
 <div class="campo"><label for="v-ciudad">Ciudad</label><input id="v-ciudad" name="v-ciudad" type="text" aria-describedby="v-ciudad-e" autocomplete="address-level2" required><p class="error" id="v-ciudad-e" hidden>Escribe tu ciudad.</p></div>
-<button class="btn grande" type="submit">Abrir WhatsApp con el mensaje</button></form>
+<button class="btn grande" type="submit" disabled>Abrir WhatsApp con el mensaje</button><noscript><p>Este formulario necesita JavaScript. También puedes <a href="https://wa.me/573173679192">escribir directamente por WhatsApp</a>.</p></noscript></form>
 <div class="vista"><p class="vista-t">Este es el mensaje que verás en tu WhatsApp</p><p class="globo" data-previa>Hola. Quiero ser parte de la Misión Médica.</p><button class="btn claro" type="button" data-copiar>Copiar mensaje</button><p class="chico">Esta página no guarda ni envía tus datos: solo escribe el mensaje. Tú decides si lo mandas al +57 317 367 9192. <a href="transparencia.html#datos">Más sobre tus datos</a>.</p><p class="estado" role="status"></p></div>
 </section>
 <section class="empresas" id="empresas"><div class="caja"><h2>Alianzas con empresas</h2><p class="intro">Estas son ideas para empezar la conversación. El alcance se define con la Fundación.</p>
 <ul class="tres"><li><h3>Una casa</h3><p>Materiales y transporte para la siguiente vivienda.</p></li><li><h3>Un comedor</h3><p>Desayunos y almuerzos en La Sierpe o Miramar.</p></li><li><h3>Una brigada</h3><p>Medicamentos, insumos o especialistas.</p></li><li><h3>Un salón</h3><p>Portátiles, útiles y uniformes.</p></li></ul></div></section>
 <section class="caja form-g">
-<form data-wa="empresa" action="https://wa.me/573173679192" novalidate aria-labelledby="f-emp"><h3 id="f-emp">Cuéntanos qué te interesa</h3>
+<form data-wa="empresa" novalidate aria-labelledby="f-emp"><h3 id="f-emp">Cuéntanos qué te interesa</h3>
 <div class="campo"><label for="e-empresa">Empresa u organización</label><input id="e-empresa" name="e-empresa" type="text" aria-describedby="e-empresa-e" autocomplete="organization" required><p class="error" id="e-empresa-e" hidden>Escribe el nombre de la empresa.</p></div>
 <div class="campo"><label for="e-nombre">Tu nombre</label><input id="e-nombre" name="e-nombre" type="text" aria-describedby="e-nombre-e" autocomplete="name" required><p class="error" id="e-nombre-e" hidden>Escribe tu nombre.</p></div>
 <div class="campo"><label for="e-linea">Nos interesa apoyar</label><select id="e-linea" name="e-linea"><option>una casa</option><option>un comedor</option><option>una brigada de salud</option><option>un salón con portátiles, útiles y uniformes</option><option>algo que definamos juntos</option></select></div>
-<button class="btn grande" type="submit">Abrir WhatsApp con el mensaje</button></form>
+<button class="btn grande" type="submit" disabled>Abrir WhatsApp con el mensaje</button><noscript><p>Este formulario necesita JavaScript. También puedes <a href="https://wa.me/573173679192">escribir directamente por WhatsApp</a>.</p></noscript></form>
 <div class="vista"><p class="vista-t">Este es el mensaje que verás en tu WhatsApp</p><p class="globo" data-previa>Hola. Nuestra empresa quiere apoyar a la Fundación.</p><button class="btn claro" type="button" data-copiar>Copiar mensaje</button><p class="chico">Esta página no guarda ni envía tus datos: solo escribe el mensaje. Tú decides si lo mandas al +57 317 367 9192. <a href="transparencia.html#datos">Más sobre tus datos</a>.</p><p class="estado" role="status"></p></div>
 </section>
 </main>
